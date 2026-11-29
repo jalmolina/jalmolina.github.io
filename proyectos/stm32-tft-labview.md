@@ -12,61 +12,6 @@ Dibujo con el mouse en un panel de LabVIEW y el trazo aparece en una pantalla TF
 <video src="../assets/img/stm32-tft-labview/demo-pizarra-tft.mp4" poster="../assets/img/stm32-tft-labview/poster.jpg" autoplay loop muted playsinline controls width="760"></video>
 <p style="text-align:center"><em>Prueba real: a la izquierda la pantalla, a la derecha el panel de LabVIEW (video a velocidad ×2).</em></p>
 
-## Pruébalo aquí
-
-Este simulador corre en el navegador con el mismo protocolo, la misma conversión de color y la misma máquina de estados que el firmware, pasados a JavaScript. Dibuja en el panel de la izquierda.
-
-A 115 200 baudios la pantalla se atrasa si dibujas rápido, igual que en el montaje real. Con **Enviar imagen completa** se ve por qué había que mandar solo los cambios: son 130 kB y más de 11 s de transmisión.
-
-<style>
-#tft-sim{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;margin:16px 0 8px;font-size:14px}
-#tft-sim .sim-pc{background:#d6d6d6;border:1px solid #9a9a9a;border-radius:4px;padding:10px 12px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
-#tft-sim .sim-title{font-weight:600;margin-bottom:6px;color:#333}
-#tft-sim canvas{width:260px;height:260px;display:block}
-#sim-pc{background:#fff;border:2px inset #bbb;cursor:crosshair;touch-action:none}
-#tft-sim .sim-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;max-width:264px}
-#tft-sim button{font-size:13px;padding:3px 10px;border:1px solid #888;border-radius:3px;background:linear-gradient(#fafafa,#ddd);cursor:pointer}
-#tft-sim .sim-board{background:#1d3f8f;border-radius:10px;padding:26px 16px 30px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-#tft-sim .sim-board:before{content:"GND VCC SCL SDA RES DC BLK";position:absolute;top:7px;left:0;right:0;text-align:center;color:#dfe6f5;font-size:10px;letter-spacing:.5px}
-#tft-sim .sim-board:after{content:"240×240 IPS · ST7789";position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#dfe6f5;font-size:11px}
-#sim-tft{border:6px solid #111;image-rendering:pixelated}
-#tft-sim .sim-stats{width:100%;max-width:560px;margin:0 auto}
-#tft-sim .sim-stats table{display:table;width:100%;font-size:13px}
-#tft-sim .sim-stats td{padding:3px 8px}
-#st-hex{font-family:monospace;font-size:12px;word-break:break-all;background:#f6f8fa;padding:6px 8px;border-radius:4px}
-</style>
-
-<div id="tft-sim">
-  <div class="sim-pc">
-    <div class="sim-title">Panel LabVIEW (PC)</div>
-    <canvas id="sim-pc" width="240" height="240"></canvas>
-    <div class="sim-ctrl">
-      <label>Color <input type="color" id="sim-color" value="#7a4a57"></label>
-      <label>Grosor <input type="range" id="sim-width" min="1" max="20" value="4" style="width:80px"></label>
-      <button type="button" id="sim-clear">Clear</button>
-      <button type="button" id="sim-full">Enviar imagen completa</button>
-      <label>UART
-        <select id="sim-speed">
-          <option value="11520" selected>115 200 baudios (real)</option>
-          <option value="92160">×8</option>
-          <option value="0">sin límite</option>
-        </select>
-      </label>
-    </div>
-  </div>
-  <div class="sim-board"><canvas id="sim-tft" width="240" height="240"></canvas></div>
-  <div class="sim-stats">
-    <table>
-      <tr><td>Segmentos en la última trama</td><td id="st-segs">0</td><td>Tamaño de la trama</td><td id="st-size">0 B</td></tr>
-      <tr><td>Bytes en cola de la UART</td><td id="st-queue">0 B</td><td>Tiempo para vaciarla</td><td id="st-eta">0 s</td></tr>
-      <tr><td>Tramas correctas</td><td id="st-ok">0</td><td>Tramas con error</td><td id="st-bad">0</td></tr>
-    </table>
-    <div>Inicio de la última trama (cabecera | N | CHK | primera fila):</div>
-    <div id="st-hex">—</div>
-  </div>
-</div>
-<script src="../assets/js/tft-sim.js"></script>
-
 ## Cómo funciona
 
 ### Lado PC: LabVIEW
@@ -77,10 +22,40 @@ Partí del ejemplo de dibujo con mouse que trae LabVIEW y lo fui modificando has
 2. **Procesamiento.** Convierte la imagen de RGB888 a RGB565, el formato del ST7789, y divide los 57 600 píxeles en 3840 segmentos de 15 px. Como 240 = 16 × 15, cada segmento cae dentro de una sola fila de la pantalla. Compara cada segmento con la imagen anterior y guarda solo los que cambiaron, cada uno con su posición.
 3. **Envío.** Arma la trama con cabecera y checksum y la escribe por VISA a 115 200 baudios.
 
-<details>
-<summary>Ver el diagrama de bloques completo del VI</summary>
-<img src="../assets/img/stm32-tft-labview/vi-diagrama-completo.png" alt="Diagrama de bloques del VI">
-</details>
+<style>
+.vi-viewer{margin:14px 0}
+.vi-scroll{overflow:auto;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+.vi-stage{position:relative;width:100%}
+.vi-stage>img{display:block;width:100%;height:auto;margin:0}
+.vi-case{position:absolute}
+.vi-case>img{position:absolute;left:0;top:0;width:100%;height:100%;margin:0}
+.vi-hot{position:absolute;padding:0;border:0;background:rgba(255,200,0,.0);cursor:pointer;border-radius:2px;animation:vi-pulse 1.6s ease-in-out 4}
+.vi-hot:hover,.vi-hot:focus{background:rgba(255,190,0,.45);outline:1px solid #d18f00}
+@keyframes vi-pulse{50%{background:rgba(255,190,0,.55)}}
+.vi-menu{display:none;position:absolute;z-index:5;margin:0;padding:2px 0;list-style:none;background:#fff;border:1px solid #888;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:12px;white-space:nowrap}
+.vi-menu li{padding:2px 10px;cursor:pointer}
+.vi-menu li:hover{background:#dbe9ff}
+.vi-menu li.on{font-weight:600}
+.vi-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#57606a;margin-top:6px}
+.vi-bar button{font-size:12px;padding:2px 10px;border:1px solid #aaa;border-radius:3px;background:#f6f8fa;cursor:pointer}
+</style>
+
+<div class="vi-viewer" data-w="2328" data-h="1252">
+  <div class="vi-scroll"><div class="vi-stage">
+    <img src="../assets/img/stm32-tft-labview/vi-diagrama.png" alt="Diagrama de bloques del VI">
+    <div class="vi-case" data-x="459" data-y="25" data-cw="630" data-ch="559" data-prev="199,0,18,18" data-next="412,0,18,18" data-menu="398,0,14,18">
+      <img src="../assets/img/stm32-tft-labview/vi-ev1-mouse-down.png" alt="[0] &quot;Picture 240x240&quot;: Mouse Down">
+      <img src="../assets/img/stm32-tft-labview/vi-ev1-mouse-move.png" alt="[1] &quot;Picture 240x240&quot;: Mouse Move">
+    </div>
+    <div class="vi-case" data-x="383" data-y="741" data-cw="1050" data-ch="336" data-prev="435,0,17,18" data-next="597,0,17,18" data-menu="584,0,13,18">
+      <img src="../assets/img/stm32-tft-labview/vi-ev2-image.png" alt="[0] <image>: User Event">
+      <img src="../assets/img/stm32-tft-labview/vi-ev2-clear.png" alt="[1] &quot;Clear&quot;: Value Change">
+    </div>
+  </div></div>
+  <div class="vi-bar"><span>Como en LabVIEW: haz clic en las flechas ◀ ▶ del selector de cada estructura de eventos para ver sus casos.</span><button type="button" class="vi-zoom">Ver a tamaño real</button></div>
+</div>
+<script src="../assets/js/vi-viewer.js"></script>
+
 
 ### Protocolo
 
