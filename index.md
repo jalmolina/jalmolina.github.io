@@ -75,6 +75,7 @@ Apasionado por crear soluciones robustas, documentadas y listas para producción
 - **Lenguajes:** C, C++, Python, Ladder, MATLAB, LabVIEW.  
 - **Microcontroladores:** STM32, ESP32, PIC, Arduino.  
 - **PCB & Electrónica:** Altium Designer, Proteus, MultiSim, EasyEDA.  
+- **Periféricos y protocolos:** UART con DMA, SPI, I2C, MQTT.  
 - **CAD 3D:** Solid Edge, SolidWorks, Inventor.  
 - **Control & Simulación:** LabVIEW, MATLAB/Simulink, RTOS.  
 
