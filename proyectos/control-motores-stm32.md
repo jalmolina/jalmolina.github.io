@@ -75,7 +75,7 @@ Revisando el código con más experiencia, cambiaría cuatro cosas:
 
 ## Extra: driver propio para pantalla TFT ST7789 (en desarrollo)
 
-*Proyecto personal todavía en desarrollo: sigo agregando funciones y corrigiendo lo que se describe abajo.*
+*Proyecto personal todavía en desarrollo. El driver ya se usa en la [pizarra LabVIEW → pantalla TFT](stm32-tft-labview).*
 
 En otro proyecto con el mismo STM32F446RE escribí desde cero un driver para una pantalla TFT ST7789 de 240 × 240 por SPI a 45 Mbit/s. Tiene inicialización, ventana de dirección, píxeles, líneas, rectángulos, círculos y sectores circulares, conversión de RGB888 a RGB565 y envío de imágenes completas por DMA en bloques.
 

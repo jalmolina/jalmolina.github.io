@@ -12,6 +12,7 @@ Proyectos documentados de sistemas embebidos, diseño de PCB, control, adquisici
 
 | Proyecto | Área | Herramientas |
 |---|---|---|
+| [Pizarra LabVIEW → pantalla TFT con STM32](proyectos/stm32-tft-labview) | Embebidos · Comunicación serie | STM32F446, C/HAL, DMA, SPI, UART, LabVIEW |
 | [Control de motores con STM32 (stepper y servo)](proyectos/control-motores-stm32) | Embebidos · Control de motores | STM32F446, C/HAL, CubeMX, Keil, DRV8825 |
 | [PCB de activación de válvulas (Spike & Hold + ESP32)](proyectos/pcb-spike-hold-esp32) | PCB · Embebidos | Altium Designer, KiCad, PSpice, ESP32 |
 | [Domótica IoT con ESP32, MQTT y LabVIEW](proyectos/esp32-mqtt-labview) | IoT · Embebidos | ESP32, MicroPython, MQTT, LabVIEW |

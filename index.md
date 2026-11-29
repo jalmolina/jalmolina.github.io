@@ -39,6 +39,9 @@ Apasionado por crear soluciones robustas, documentadas y listas para producción
 ## ⚙️ Proyectos Destacados
 👉 **[Ver todos los proyectos](portfolio)**
 
+- **[Pizarra LabVIEW → pantalla TFT con STM32](proyectos/stm32-tft-labview)**  
+  Lo que se dibuja en un panel de **LabVIEW** aparece en una pantalla **ST7789** conectada a un **STM32F446**. Protocolo binario propio por UART con **DMA circular**, máquina de estados con resincronización y SPI a 45 Mbit/s.
+
 - **[Control de motores con STM32: stepper y servo](proyectos/control-motores-stm32)**  
   Firmware en **C con HAL** sobre STM32F446: pulsos STEP por timer e interrupción, PWM del servo y protocolo binario por UART. Incluye driver propio para pantalla TFT ST7789 por SPI + DMA.
 
@@ -72,6 +75,7 @@ Apasionado por crear soluciones robustas, documentadas y listas para producción
 - **Lenguajes:** C, C++, Python, Ladder, MATLAB, LabVIEW.  
 - **Microcontroladores:** STM32, ESP32, PIC, Arduino.  
 - **PCB & Electrónica:** Altium Designer, Proteus, MultiSim, EasyEDA.  
+- **Periféricos y protocolos:** UART con DMA, SPI, I2C, MQTT.  
 - **CAD 3D:** Solid Edge, SolidWorks, Inventor.  
 - **Control & Simulación:** LabVIEW, MATLAB/Simulink, RTOS.  
 
