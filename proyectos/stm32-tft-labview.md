@@ -85,10 +85,9 @@ El módulo de 240×240 no tiene pin CS, así que el SPI trabaja en modo 3 (CPOL 
 
 ## Qué mejoraría
 
-- **Verificar antes de dibujar.** Hoy cada fila se dibuja al llegar y el checksum solo se cuenta al final. Con un buffer por trama, una trama dañada se descartaría entera o se pediría de nuevo.
+- **Verificar cada fila antes de dibujarla.** Hoy cada fila se dibuja apenas llega, y el checksum de la trama solo se compara al final: si hubo un error, la fila dañada ya está en pantalla y solo queda contada. Guardar la trama entera antes de dibujar no es opción, porque una trama completa ocupa unos 130 kB y el F446 tiene 128 kB de RAM. La salida es un CRC-16 por fila: se verifica cada fila de 34 bytes antes de dibujarla, y la PC reenvía las que fallen.
 - **Una UART más rápida.** El cuello de botella son los 115 200 baudios; el puerto virtual del ST-Link acepta velocidades más altas.
 - **SPI por DMA** mientras llega la siguiente fila, en lugar de la escritura bloqueante actual.
-- **CRC-16** en lugar de una suma simple.
 
 ## Herramientas
 
